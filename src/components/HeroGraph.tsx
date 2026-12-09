@@ -9,28 +9,24 @@ type Node = {
 };
 
 const nodes: Node[] = [
-  { id: "polyflow", label: "Polyflow", x: 180, y: 70, tip: "Speech infrastructure for under-resourced languages." },
-  { id: "echo", label: "Echo", x: 300, y: 120, tip: "Pronunciation practice product for real-world conversations." },
-  { id: "semantic", label: "Semantic Audio", x: 80, y: 150, tip: "Voice memos → structured mind maps." },
-  { id: "memory", label: "Audio Memory Map", x: 220, y: 210, tip: "Geotagged voice memories on an interactive map." },
-  { id: "play", label: "Play-by-Ear", x: 340, y: 230, tip: "Pitch and rhythm feedback for music practice." },
-  { id: "bot", label: "SandwichBot", x: 100, y: 280, tip: "LLM-planned robotics under real-world constraints." },
-  { id: "istwa", label: "ISTWA", x: 280, y: 300, tip: "Interactive storytelling around Haitian history." },
+  { id: "polyflow-eval", label: "polyflow-eval", x: 180, y: 70, tip: "Evaluation for speech and language AI in under-resourced languages." },
+  { id: "benchmark", label: "ASR Benchmark", x: 290, y: 110, tip: "7 open ASR models on 680 held-out Haitian Creole clips: MMS 15.5% WER vs. Whisper 51.8%." },
+  { id: "equity", label: "Equity Map", x: 90, y: 150, tip: "Grounded LLM Q&A over educational-need data — 120/120 on a golden set." },
+  { id: "founder-os", label: "Founder OS", x: 300, y: 220, tip: "Multi-agent funding scout and ranking-eval harness for running Polyflow solo." },
+  { id: "semantic", label: "Semantic Audio", x: 140, y: 270, tip: "Voice memos turned into structured, editable mind maps." },
+  { id: "bot", label: "SandwichBot", x: 260, y: 310, tip: "LLM-planned robotics under real manipulation constraints." },
 ];
 
 const edges: [string, string][] = [
-  ["polyflow", "echo"],
-  ["polyflow", "semantic"],
-  ["echo", "memory"],
-  ["semantic", "memory"],
-  ["memory", "play"],
-  ["bot", "memory"],
-  ["istwa", "echo"],
-  ["play", "istwa"],
+  ["polyflow-eval", "benchmark"],
+  ["polyflow-eval", "equity"],
+  ["polyflow-eval", "founder-os"],
+  ["equity", "semantic"],
+  ["founder-os", "bot"],
 ];
 
 export function HeroGraph() {
-  const [activeId, setActiveId] = useState("polyflow");
+  const [activeId, setActiveId] = useState("polyflow-eval");
   const active = nodes.find((n) => n.id === activeId) ?? nodes[0];
   const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
 

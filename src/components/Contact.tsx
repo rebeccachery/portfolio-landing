@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Github, Linkedin, Mail, Send } from "lucide-react";
+import { Github, Linkedin, Mail, Newspaper, Send, Twitter } from "lucide-react";
 import { toast } from "sonner";
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
 
@@ -8,6 +8,7 @@ export function Contact() {
     name: "",
     email: "",
     company: "",
+    reason: "Hiring",
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -27,7 +28,7 @@ export function Contact() {
           name: formData.name,
           email: formData.email,
           company: formData.company || null,
-          message: formData.message,
+          message: `[${formData.reason}] ${formData.message}`,
         },
       ]);
 
@@ -38,7 +39,7 @@ export function Contact() {
       }
 
       toast.success("Message sent — I'll get back to you soon.");
-      setFormData({ name: "", email: "", company: "", message: "" });
+      setFormData({ name: "", email: "", company: "", reason: "Hiring", message: "" });
     } catch (error) {
       console.error(error);
       toast.error("Failed to send message. Please try again.");
@@ -48,7 +49,7 @@ export function Contact() {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     setFormData((prev) => ({
       ...prev,
@@ -60,10 +61,11 @@ export function Contact() {
     <section id="contact" className="section">
       <div className="contact-hero">
         <p className="section-index">07 / Contact</p>
-        <h2>Have an interesting problem?</h2>
+        <h2>Building something where AI has to work for real people?</h2>
         <p className="section-lead">
-          I'm always interested in ambitious products, difficult technical problems,
-          and people building something from scratch.
+          I'm open to Forward Deployed, Founding and AI Engineering roles, and I'm looking for
+          Polyflow design partners: teams shipping speech or language AI in under-resourced
+          languages. Based in NYC, open to SF.
         </p>
       </div>
 
@@ -89,6 +91,24 @@ export function Contact() {
         >
           <Github size={16} />
           GitHub ↗
+        </a>
+        <a
+          className="btn btn-outline"
+          href="https://twitter.com/rebecca_builds"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Twitter size={16} />
+          X ↗
+        </a>
+        <a
+          className="btn btn-outline"
+          href="https://rebecca400015.substack.com/?utm_campaign=profile_chips"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Newspaper size={16} />
+          Writing ↗
         </a>
       </div>
 
@@ -129,18 +149,36 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="form-group">
-            <label className="form-label" htmlFor="company">
-              Company / Organization
-            </label>
-            <input
-              className="input"
-              id="company"
-              name="company"
-              value={formData.company}
-              onChange={handleChange}
-              placeholder="Optional"
-            />
+          <div className="form-row">
+            <div className="form-group">
+              <label className="form-label" htmlFor="company">
+                Company / Organization
+              </label>
+              <input
+                className="input"
+                id="company"
+                name="company"
+                value={formData.company}
+                onChange={handleChange}
+                placeholder="Optional"
+              />
+            </div>
+            <div className="form-group">
+              <label className="form-label" htmlFor="reason">
+                What's this about?
+              </label>
+              <select
+                className="input"
+                id="reason"
+                name="reason"
+                value={formData.reason}
+                onChange={handleChange}
+              >
+                <option value="Hiring">Hiring</option>
+                <option value="Design partner">Design partner</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
           </div>
 
           <div className="form-group">

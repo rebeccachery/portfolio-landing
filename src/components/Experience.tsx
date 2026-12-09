@@ -1,15 +1,15 @@
 const experiences = [
   {
-    role: "Founder",
+    role: "Founder / Founding Engineer",
     org: "Polyflow",
     period: "Apr 2026 – Present",
-    body: "Building AI speech infrastructure for under-resourced languages — datasets, production SaaS, and Echo for pronunciation practice. Grew a 1,000+ waitlist through interviews and early pilots.",
+    body: "Evaluation service for speech and language AI in under-resourced languages. Pivoted from a consumer app (1,000+ waitlist) after discovery with Haitian community organizations in Miami. Built polyflow-eval and published a 7-model Haitian Creole ASR benchmark. Earlier built the TypeScript app (Next.js, Hono, Postgres/Drizzle, Redis, Clerk) with an AI gateway for retries, quotas and circuit breaking.",
   },
   {
     role: "Software Engineer (Contract)",
     org: "TEKsystems & Independent Clients",
     period: "Aug 2023 – Present",
-    body: "Led 15+ engagements from architecture to production — full-stack apps, AI tools, and cloud data pipelines that accelerated large-scale processing by 5×.",
+    body: "Worked directly with founders and product leads across 15+ 0-to-1 and growth engagements that accelerated large-scale processing by 5×. Shipped Stripe billing APIs that cut partner integration time ~30%, an onboarding flow that cut sign-up drop-off 15%, and a Kafka/MongoDB/PostgreSQL event pipeline with 30% lower latency, plus a Playwright/Axe-core CI accessibility auditor, for RUXAILAB's open-source repo.",
   },
   {
     role: "Software Engineer Intern",

@@ -6,15 +6,22 @@ export function Hero() {
     <section className="hero" id="top" aria-label="Introduction">
       <div className="hero-copy-block">
         <p className="hero-brand">Rebecca Chery</p>
-        <h1>I build things that turn ideas into working systems.</h1>
+        <p className="hero-eyebrow">
+          Founder, Polyflow · Founding / Forward Deployed Engineer · NYC, open to SF
+        </p>
+        <h1 className="hero-headline-long">
+          Engineer and founder. I find out where AI fails real users, then build the
+          systems that measure and fix it.
+        </h1>
         <p className="hero-copy">
-          I'm an engineer and builder interested in software, AI, language technology,
-          and systems. I like working close to the problem — from understanding what
-          people need to shipping the thing that solves it.
+          I'm building Polyflow, an evaluation service for speech and language AI in
+          under-resourced languages, starting with Haitian Creole. Before that, I worked
+          with 15+ teams as a contract engineer, shipping full-stack, data and LLM
+          systems to production.
         </p>
         <div className="hero-actions">
-          <button type="button" className="btn btn-primary" onClick={() => scrollToId("work")}>
-            View my work →
+          <button type="button" className="btn btn-primary" onClick={() => scrollToId("polyflow")}>
+            See the benchmark →
           </button>
           <a className="btn btn-outline" href="#resume" onClick={(e) => { e.preventDefault(); scrollToId("resume"); }}>
             Resume ↗

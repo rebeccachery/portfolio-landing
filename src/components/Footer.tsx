@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { Github, Linkedin, Mail, Newspaper, Twitter } from "lucide-react";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -49,6 +49,14 @@ export function Footer() {
               aria-label="Twitter"
             >
               <Twitter size={18} />
+            </a>
+            <a
+              href="https://rebecca400015.substack.com/?utm_campaign=profile_chips"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Writing on Substack"
+            >
+              <Newspaper size={18} />
             </a>
             <a
               href="mailto:rebecca.rebeccachery.chery198@gmail.com"

@@ -1,5 +1,10 @@
 const experiments = [
   {
+    label: "Evaluation",
+    title: "Benchmarking methods",
+    body: "Speaker-level bootstrap CIs, leakage/contamination checks, and golden-set design for grounded LLM Q&A.",
+  },
+  {
     label: "Hardware",
     title: "SandwichBot",
     body: "LLM planning meets real-world manipulation — failure modes included.",

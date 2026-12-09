@@ -12,8 +12,8 @@ const principles = [
     body: "Understand the infrastructure, not just the abstraction. Especially around data, speech, and deployment.",
   },
   {
-    title: "Ship and learn.",
-    body: "Real usage is better feedback than speculation. Pilots and interviews beat hypotheticals.",
+    title: "Measure, then ship.",
+    body: "Real usage beats speculation, and a held-out test set beats a demo.",
   },
 ];
 
@@ -33,10 +33,11 @@ export function About() {
             I'm most interested.
           </p>
           <p>
-            I've built production software in startup and contract environments, shipped internal
-            tools at Amazon and WarnerMedia, and I'm currently founding Polyflow — speech
-            infrastructure for languages AI has overlooked. Across software and hardware experiments,
-            I move between technical implementation and product thinking without losing the plot.
+            I've shipped production software with founders and product teams through 15+ contract
+            engagements, built deployment tooling at WarnerMedia and services at Amazon Music, and
+            now I'm founding Polyflow. I started with a consumer Haitian Creole app. Talking with
+            community organizations in Miami showed me the real gap: nobody could tell whether speech
+            AI actually worked for their language. So I pivoted to building the evaluation layer.
           </p>
         </div>
 
