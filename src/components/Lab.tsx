@@ -1,28 +1,18 @@
 const experiments = [
   {
     label: "Evaluation",
-    title: "Benchmarking methods",
-    body: "Speaker-level bootstrap CIs, leakage/contamination checks, and golden-set design for grounded LLM Q&A.",
+    title: "polyflow-eval v1",
+    body: "Turning my Haitian Creole ASR benchmark into a real product. Right now I'm designing the v1 test set: speaker-balanced and checked for contamination, so it can tell you how far to trust a model.",
   },
   {
-    label: "Hardware",
-    title: "SandwichBot",
-    body: "LLM planning meets real-world manipulation — failure modes included.",
+    label: "Infrastructure",
+    title: "CKA",
+    body: "Studying for the Certified Kubernetes Administrator exam. I'm pairing it with a production-style ML inference deployment, because I'd rather run a cluster than just pass a test about one.",
   },
   {
-    label: "Audio",
-    title: "Sound as interface",
-    body: "Pitch feedback, spatial memories, and speech pipelines as product material.",
-  },
-  {
-    label: "Systems",
-    title: "Rust",
-    body: "Learning low-level programming and performance with intention.",
-  },
-  {
-    label: "Structure",
-    title: "Semantic / spatial audio",
-    body: "Turning messy recordings into graphs, maps, and something you can act on.",
+    label: "Robotics",
+    title: "Rust + Viam",
+    body: "Learning systems programming and robot control from the ground up. It's heading toward a prototype of a low-cost, offline translator for underrepresented languages, the kind that still works when the network is down.",
   },
 ];
 
@@ -31,9 +21,9 @@ export function Lab() {
     <section id="lab" className="section">
       <div className="section-header">
         <p className="section-index">04 / Lab</p>
-        <h2 className="section-title">Outside the main project</h2>
+        <h2 className="section-title">In progress</h2>
         <p className="section-lead">
-          A personal engineering lab — experiments that keep the builder muscle sharp.
+          What I'm building and learning right now. Some of it ships, some of it breaks, all of it gets written down.
         </p>
       </div>
 
