@@ -28,6 +28,13 @@ const layers = [
   },
 ];
 
+const ciRuns = [
+  { py: "3.10", time: "20.7s" },
+  { py: "3.11", time: "9.0s" },
+  { py: "3.12", time: "15.5s" },
+  { py: "3.13", time: "16.7s" },
+];
+
 export function Polyflow() {
   const [openId, setOpenId] = useState("result");
 
@@ -100,14 +107,23 @@ export function Polyflow() {
             width={1200}
             height={480}
           />
-          <img
-            className="polyflow-ci-inset"
-            src="/polyflow-eval-ci.png"
-            alt="Real GitHub Actions CI run for polyflow-eval: 480 tests passing and 4 skipped on Python 3.10 through 3.13"
-            loading="lazy"
-            width={380}
-            height={280}
-          />
+          <div className="ci-strip" aria-label="Latest GitHub Actions CI run for polyflow-eval">
+            <div className="ci-strip-head">
+              <span className="ci-dot" aria-hidden="true" />
+              <span className="ci-status">CI passing</span>
+              <span className="ci-meta">polyflow-eval · main · run #45100678913</span>
+              <span className="ci-total">480 passed · 4 skipped</span>
+            </div>
+            <ul className="ci-matrix">
+              {ciRuns.map((run) => (
+                <li key={run.py}>
+                  <span className="ci-check" aria-hidden="true">✓</span>
+                  Python {run.py}
+                  <span className="ci-time">{run.time}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <figcaption>
             The actual pipeline and a real, current CI run — not a mockup.
           </figcaption>
